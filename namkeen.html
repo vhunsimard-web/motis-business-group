@@ -1,0 +1,546 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOTI'S | Milan Namkeen</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            margin: 0;
+            background: #111;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        .shop-banner {
+            text-align: center;
+            padding: 55px 20px;
+            background: linear-gradient(135deg, #171717, #30200b);
+        }
+
+        .shop-banner h1 {
+            color: #f5b51b;
+            font-size: 38px;
+            margin: 15px 0;
+        }
+
+        .shop-banner p {
+            color: #eee;
+            letter-spacing: 2px;
+        }
+
+        .products-section {
+            padding: 35px 6%;
+        }
+
+        .products-section h2 {
+            text-align: center;
+            color: #f5b51b;
+            margin-bottom: 30px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            width: 100%;
+            background: #202020;
+            border: 1px solid #55401a;
+            border-radius: 12px;
+            overflow: hidden;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            border-color: #f5b51b;
+        }
+
+        .product-card img {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            padding: 0;
+            display: block;
+            margin: 0;
+        }
+        .product-card p {
+            color: #ccc;
+            font-size: 13px;
+            padding-bottom: 12px;
+        }
+
+        .back-home {
+            display: block;
+            width: fit-content;
+            margin: 35px auto;
+            padding: 12px 25px;
+            background: #f5b51b;
+            color: #111;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 6px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 22px;
+            color: #aaa;
+            border-top: 1px solid #444;
+        }
+
+        @media (max-width: 500px) {
+            .shop-banner h1 {
+                font-size: 27px;
+            }
+
+            .products-section {
+                padding: 25px 14px;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 12px;
+            }
+
+            .product-card h3 {
+                font-size: 14px;
+            }
+        }
+
+.shop-tools {
+    max-width: 1100px;
+    margin: 0 auto 30px;
+    padding: 0 15px;
+    text-align: center;
+}
+
+#productSearch {
+    width: 100%;
+    max-width: 550px;
+    padding: 15px 20px;
+    border: 1px solid #d7a51b;
+    border-radius: 30px;
+    background: #202020;
+    color: white;
+    font-size: 15px;
+    outline: none;
+    margin-bottom: 20px;
+}
+
+.category-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.category-btn {
+    padding: 10px 18px;
+    border: 1px solid #d7a51b;
+    border-radius: 25px;
+    background: #202020;
+    color: #f5b51b;
+    cursor: pointer;
+}
+
+.category-btn.active,
+.category-btn:hover {
+    background: #f5b51b;
+    color: #111;
+}
+
+
+        .product-options {
+            padding: 0 12px 15px;
+        }
+        .size-label {
+            color: #f5b51b;
+            font-size: 12px;
+            margin: 10px 0 7px;
+        }
+        .size-options {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .size-btn {
+            flex: 1;
+            max-width: 105px;
+            padding: 9px 6px;
+            border: 1px solid #d7a51b;
+            border-radius: 7px;
+            background: #171717;
+            color: #f5b51b;
+            cursor: pointer;
+        }
+        .size-btn.active {
+            background: #f5b51b;
+            color: #111;
+            font-weight: bold;
+        }
+        .quantity-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 13px;
+            margin-bottom: 12px;
+        }
+        .qty-btn {
+            width: 32px;
+            height: 32px;
+            border: 1px solid #d7a51b;
+            border-radius: 6px;
+            background: #171717;
+            color: #f5b51b;
+            font-size: 18px;
+            cursor: pointer;
+        }
+        .qty-value {
+            min-width: 20px;
+            text-align: center;
+            font-weight: bold;
+        }
+        .add-cart-btn {
+            width: 100%;
+            padding: 11px;
+            border: 0;
+            border-radius: 7px;
+            background: #f5b51b;
+            color: #111;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .cart-status {
+            width: fit-content;
+            margin: 0 auto 22px;
+            padding: 10px 18px;
+            border: 1px solid #d7a51b;
+            border-radius: 22px;
+            color: #f5b51b;
+            background: #202020;
+        }
+        .price-note {
+            color: #aaa;
+            font-size: 12px;
+            margin: 8px 0;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <img src="assets/motis-logo.png" alt="Moti's Logo">
+        <p>EST. 1988</p>
+    </header>
+
+    <section class="shop-banner">
+        <p>MOTI'S BUSINESS GROUP PRESENTS</p>
+        <h1>MOTI'S MILAN NAMKEEN</h1>
+        <p>WHERE EVERY BITE TELLS A STORY OF TRADITION</p>
+        <p>Pure • Fresh • Authentic</p>
+    </section>
+
+    <section class="products-section">
+        <h2>OUR PRODUCTS</h2>
+
+<div class="shop-tools">
+            <input type="text" id="productSearch" placeholder="Search your favourite namkeen...">
+            <div class="category-buttons">
+                <button class="category-btn active" data-category="all">All Products</button>
+                <button class="category-btn" data-category="sev">Sev</button>
+                <button class="category-btn" data-category="chivda">Chivda</button>
+                <button class="category-btn" data-category="chips">Chips</button>
+                <button class="category-btn" data-category="farsan">Farsan</button>
+                <button class="category-btn" data-category="other">Others</button>
+            </div>
+        </div>
+
+        <div class="cart-status" aria-live="polite">
+            Cart: <strong id="cartCount">0</strong> items
+            &nbsp; | &nbsp; <a href="cart.html" style="color:#f5b51b;">VIEW CART</a>
+        </div>
+
+        <div class="product-grid">
+
+            <div class="product-card" data-category="farsan">
+                <img src="assets/special-milan-farsana.jpg" alt="Special Milan Farsana">
+                <h3>Special Milan Farsana</h3>
+                <p>Available in 500gm & 1kg</p>
+            </div>
+
+            <div class="product-card" data-category="farsan">
+                <img src="assets/sumeet-farsana.jpg" alt="Sumeet Farsana">
+                <h3>Sumeet Farsana</h3>
+                <p>Available in 500gm & 1kg</p>
+            </div>
+
+            <div class="product-card" data-category="other">
+                <img src="assets/milan-chana-dal.jpg" alt="Milan Chana Dal">
+                <h3>Milan Chana Dal</h3>
+                <p>Available in 500gm & 1kg</p>
+            </div>
+
+            <div class="product-card" data-category="sev">
+                <img src="assets/milan-sev.jpg" alt="Milan Sev">
+                <h3>Milan Sev</h3>
+                <p>Available in 500gm & 1kg</p>
+            </div>
+
+            <div class="product-card" data-category="chivda">
+                <img src="assets/milan-makka-chiwda.jpg" alt="Milan Makka Chiwda">
+                <h3>Milan Makka Chiwda</h3>
+                <p>Available in 500gm & 1kg</p>
+            </div>
+
+            <div class="product-card" data-category="chips">
+                <img src="assets/milan-batata-wafers.jpg" alt="Milan Batata Wafers">
+                <h3>Milan Batata Wafers</h3>
+                <p>Available in 500gm & 1kg</p>
+            </div>
+
+            <div class="product-card" data-category="chivda">
+                <img src="assets/milan-pohe-chivada.jpg" alt="Milan Pohe Chivada">
+                <h3>Milan Pohe Chivada</h3>
+                <p>Available in 500gm & 1kg</p>
+            </div>
+
+            <div class="product-card" data-category="other">
+                <img src="assets/milan-papdi.jpg" alt="Milan Papdi">
+                <h3>Milan Papdi</h3>
+                <p>Available in 500gm & 1kg</p>
+            </div>
+
+            <div class="product-card" data-category="other">
+                <img src="assets/milan-boondi.jpg" alt="Milan Boondi">
+                <h3>Milan Boondi</h3>
+                <p>Available in 500gm & 1kg</p>
+            </div>
+
+            <div class="product-card" data-category="other">
+                <img src="assets/milan-bhadang.jpg" alt="Milan Bhadang">
+                <h3>Milan Bhadang</h3>
+                <p>Available in 500gm & 1kg</p>
+            </div>
+
+            <div class="product-card" data-category="sev">
+                <img src="assets/milan-lasoon-shev.jpg" alt="Milan Lasoon Shev">
+                <h3>Milan Lasoon Shev</h3>
+                <p>Available in 500gm & 1kg</p>
+            </div>
+
+            <div class="product-card" data-category="sev">
+                <img src="assets/milan-zero-shev.jpg" alt="Milan Zero Shev">
+                <h3>Milan Zero Shev</h3>
+                <p>Available in 500gm & 1kg</p>
+            </div>
+
+            <div class="product-card" data-category="other">
+                <img src="assets/milans-signature-dalmut.jpg" alt="Signature Dalmut">
+                <h3>Milan's Signature Dalmut</h3>
+                <p>Available in 500gm & 1kg</p>
+            </div>
+
+            <div class="product-card" data-category="other">
+                <img src="assets/milan-batata-wafers.jpg" alt="Milan Batata Wafers">
+                <h3>Milan Batata Wafers</h3>
+                <p>Available in 500gm & 1kg</p>
+            </div>
+
+            <div class="product-card" data-category="chips">
+                <img src="assets/milan-chips.jpg" alt="Milan Chips">
+                <h3>Milan Chips</h3>
+                <p>Available in 500gm & 1kg</p>
+            </div>
+
+            <div class="product-card" data-category="chips">
+                <img src="assets/milan-spicy-chips.jpg" alt="Milan Spicy Chips">
+                <h3>Milan Spicy Chips</h3>
+                <p>Available in 500gm & 1kg</p>
+            </div>
+
+            <div class="product-card" data-category="other">
+                <img src="assets/milan-chili-mili.jpg" alt="Milan Chili Mili">
+                <h3>Milan Chili Mili</h3>
+                <p>Available in 500gm & 1kg</p>
+            </div>
+
+            <div class="product-card" data-category="chivda">
+                <img src="assets/milan-batata-chivada.jpg" alt="Milan Batata Chivada">
+                <h3>Milan Batata Chivada</h3>
+                <p>Available in 500gm & 1kg</p>
+            </div>
+
+            <div class="product-card" data-category="chivda">
+                <img src="assets/milan-sabudana-chivada.jpg" alt="Milan Sabudana Chivada">
+                <h3>Milan Sabudana Chivada</h3>
+                <p>Available in 500gm & 1kg</p>
+            </div>
+
+            <div class="product-card" data-category="other">
+                <img src="assets/milan-besan-shengadana.jpg" alt="Milan Besan Shengadana">
+                <h3>Milan Besan Shengadana</h3>
+                <p>Available in 500gm & 1kg</p>
+            </div>
+
+            <div class="product-card" data-category="other">
+                <img src="assets/milan-spicy-sheng.jpg" alt="Milan Spicy Sheng">
+                <h3>Milan Spicy Sheng</h3>
+                <p>Available in 500gm & 1kg</p>
+            </div>
+
+            <div class="product-card" data-category="other">
+                <img src="assets/misal-namkeen.jpg" alt="Misal Namkeen">
+                <h3>Misal Namkeen</h3>
+                <p>Available in 500gm & 1kg</p>
+            </div>
+
+            <div class="product-card" data-category="chivda">
+                <img src="assets/milan-sev-chiwda.jpg" alt="Milan Sev Chiwda">
+                <h3>Milan Sev Chiwda</h3>
+                <p>Available in 500gm & 1kg</p>
+            </div>
+
+            <div class="product-card" data-category="sev">
+                <img src="assets/milan-ratlami-shev.jpg" alt="Milan Ratlami Shev">
+                <h3>Milan Ratlami Shev</h3>
+                <p>Available in 500gm & 1kg</p>
+            </div>
+
+            <div class="product-card" data-category="other">
+                <img src="assets/milan-spicy-boondi.jpg" alt="Milan Spicy Boondi">
+                <h3>Milan Spicy Boondi</h3>
+                <p>Available in 500gm & 1kg</p>
+            </div>
+
+        </div>
+
+        <a href="index.html" class="back-home">← BACK TO HOME</a>
+    </section>
+
+    <footer>
+        © 2026 Moti's Business Group. All Rights Reserved.
+    </footer>
+
+
+
+<script>
+const searchInput = document.getElementById("productSearch");
+const categoryButtons = document.querySelectorAll(".category-btn");
+const productCards = document.querySelectorAll(".product-card");
+const cartCountElement = document.getElementById("cartCount");
+let selectedCategory = "all";
+
+function readCart() {
+    try {
+        return JSON.parse(localStorage.getItem("motisCart")) || [];
+    } catch (error) {
+        return [];
+    }
+}
+
+function saveCart(cart) {
+    localStorage.setItem("motisCart", JSON.stringify(cart));
+}
+
+function updateCartCount() {
+    const count = readCart().reduce((sum, item) => sum + item.quantity, 0);
+    cartCountElement.textContent = count;
+}
+
+productCards.forEach(card => {
+    const controls = document.createElement("div");
+    controls.className = "product-options";
+    controls.innerHTML = `
+        <div class="size-label">SELECT PACK SIZE</div>
+        <div class="size-options">
+            <button type="button" class="size-btn active" data-size="500gm">500 GM</button>
+            <button type="button" class="size-btn" data-size="1kg">1 KG</button>
+        </div>
+        <div class="price-note">Price: To be updated</div>
+        <div class="quantity-row">
+            <button type="button" class="qty-btn minus" aria-label="Decrease quantity">−</button>
+            <span class="qty-value">1</span>
+            <button type="button" class="qty-btn plus" aria-label="Increase quantity">+</button>
+        </div>
+        <button type="button" class="add-cart-btn">ADD TO CART</button>
+    `;
+    card.appendChild(controls);
+
+    const sizeButtons = controls.querySelectorAll(".size-btn");
+    sizeButtons.forEach(button => {
+        button.addEventListener("click", () => {
+            sizeButtons.forEach(item => item.classList.remove("active"));
+            button.classList.add("active");
+        });
+    });
+
+    const qtyValue = controls.querySelector(".qty-value");
+    controls.querySelector(".minus").addEventListener("click", () => {
+        qtyValue.textContent = Math.max(1, Number(qtyValue.textContent) - 1);
+    });
+    controls.querySelector(".plus").addEventListener("click", () => {
+        qtyValue.textContent = Math.min(99, Number(qtyValue.textContent) + 1);
+    });
+
+    controls.querySelector(".add-cart-btn").addEventListener("click", () => {
+        const productName = card.querySelector("h3")?.textContent.trim() || "Product";
+        const image = card.querySelector("img")?.getAttribute("src") || "";
+        const size = controls.querySelector(".size-btn.active")?.dataset.size || "500gm";
+        const quantity = Number(qtyValue.textContent);
+        const cart = readCart();
+        const existing = cart.find(item => item.name === productName && item.size === size);
+
+        if (existing) {
+            existing.quantity += quantity;
+        } else {
+            cart.push({ name: productName, image, size, quantity });
+        }
+
+        saveCart(cart);
+        updateCartCount();
+
+        const addButton = controls.querySelector(".add-cart-btn");
+        addButton.textContent = "ADDED TO CART";
+        setTimeout(() => addButton.textContent = "ADD TO CART", 1000);
+    });
+});
+
+function filterProducts() {
+    const searchText = searchInput.value.toLowerCase().trim();
+    productCards.forEach(card => {
+        const heading = card.querySelector("h3");
+        if (!heading) return;
+        const productName = heading.textContent.toLowerCase();
+        const category = card.dataset.category || "other";
+        const matchesSearch = productName.includes(searchText);
+        const matchesCategory = selectedCategory === "all" || category === selectedCategory;
+        card.style.display = matchesSearch && matchesCategory ? "" : "none";
+    });
+}
+
+searchInput.addEventListener("input", filterProducts);
+categoryButtons.forEach(button => {
+    button.addEventListener("click", () => {
+        categoryButtons.forEach(item => item.classList.remove("active"));
+        button.classList.add("active");
+        selectedCategory = button.dataset.category;
+        filterProducts();
+    });
+});
+
+updateCartCount();
+</script>
+
+</body>
+</html>

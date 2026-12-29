@@ -1,0 +1,9 @@
+
+
+console.log("Welcome to Moti's Business Group!");
+
+document.querySelectorAll(".business-card").forEach(card => {
+  card.addEventListener("click", () => {
+    console.log("Opening: " + card.querySelector("h2").textContent);
+  });
+});

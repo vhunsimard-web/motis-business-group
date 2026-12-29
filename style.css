@@ -1,0 +1,189 @@
+
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #080808;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 8%;
+  border-bottom: 1px solid #383020;
+}
+
+.header img {
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+.header p {
+  color: #e9bd12;
+  letter-spacing: 4px;
+  font-size: 12px;
+}
+
+.welcome {
+  text-align: center;
+  padding: 65px 20px 40px;
+}
+
+.small-title {
+  color: #e9bd12;
+  letter-spacing: 5px;
+  font-size: 12px;
+}
+
+.welcome h1 {
+  font-size: clamp(25px, 5vw, 43px);
+  margin: 18px 0;
+  letter-spacing: 3px;
+}
+
+.tagline {
+  color: #d7b62b;
+  font-style: italic;
+  letter-spacing: 1px;
+}
+
+.gold-line {
+  width: 100px;
+  height: 3px;
+  background: #e9bd12;
+  margin: 28px auto;
+}
+
+.welcome h2 {
+  font-size: 20px;
+  letter-spacing: 3px;
+}
+
+.description {
+  color: #aaa;
+  margin-top: 12px;
+}
+
+.business-container {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 30px;
+  max-width: 1050px;
+  padding: 20px;
+  margin: auto;
+}
+
+.business-card {
+  background: #171717;
+  border: 1px solid #55451a;
+  border-radius: 10px;
+  overflow: hidden;
+  text-decoration: none;
+  color: white;
+  transition: .3s;
+}
+
+.business-card:hover {
+  transform: translateY(-7px);
+  border-color: #e9bd12;
+  box-shadow: 0 10px 35px #e9bd1220;
+}
+
+.card-image {
+  height: 260px;
+  background-size: cover;
+  background-position: center;
+}
+
+.apparel-image {
+  background-image:
+    linear-gradient(#0002, #0005),
+    url("https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=900");
+}
+
+.namkeen-image {
+  background-image:
+    linear-gradient(#0002, #0005),
+    url("https://images.unsplash.com/photo-1599490659213-e2b9527bd087?w=900");
+}
+
+.card-content {
+  padding: 28px;
+}
+
+.card-content span {
+  color: #e9bd12;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.card-content h2 {
+  font-size: 30px;
+  margin: 15px 0 8px;
+  letter-spacing: 2px;
+}
+
+.card-content p {
+  color: #aaa;
+  font-size: 14px;
+}
+
+.explore {
+  color: #e9bd12;
+  margin-top: 25px;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+footer {
+  margin-top: 70px;
+  padding: 30px;
+  text-align: center;
+  border-top: 1px solid #383020;
+  color: #999;
+  font-size: 11px;
+  line-height: 2;
+  letter-spacing: 2px;
+}
+
+@media(max-width: 650px) {
+  .business-container {
+    grid-template-columns: 1fr;
+  }
+
+  .card-image {
+    height: 220px;
+  }
+
+  .welcome {
+    padding-top: 45px;
+  }
+}
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 8%;
+    background: #080808;
+}
+
+.header img {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+}
+
+.header p {
+    color: #e9bd12;
+    letter-spacing: 3px;
+}

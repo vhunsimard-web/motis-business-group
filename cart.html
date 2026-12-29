@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MOTI'S | Shopping Cart</title>
+<style>
+    * { box-sizing: border-box; }
+    body { margin:0; background:#111; color:#fff; font-family:Arial,sans-serif; }
+    header { text-align:center; padding:24px 15px; border-bottom:1px solid #55401a; }
+    header h1 { color:#f5b51b; margin:0 0 6px; }
+    header p { color:#bbb; margin:0; }
+    main { width:min(950px,92%); margin:35px auto; }
+    h2 { color:#f5b51b; text-align:center; }
+    .cart-item { display:grid; grid-template-columns:100px 1fr auto; gap:16px; align-items:center; background:#202020; border:1px solid #55401a; border-radius:10px; padding:12px; margin:14px 0; }
+    .cart-item img { width:100px; height:90px; object-fit:contain; }
+    .cart-item h3 { margin:0 0 8px; }
+    .muted { color:#bbb; font-size:14px; }
+    .qty-controls { display:flex; align-items:center; gap:10px; margin-top:10px; }
+    button { cursor:pointer; border:1px solid #d7a51b; border-radius:6px; padding:8px 12px; background:#171717; color:#f5b51b; }
+    .remove { border-color:#8b4444; color:#ff9b9b; }
+    .summary { text-align:right; color:#f5b51b; border-top:1px solid #55401a; padding-top:18px; margin-top:24px; }
+    .actions { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:25px; }
+    .primary { background:#f5b51b; color:#111; font-weight:bold; text-decoration:none; border-radius:6px; padding:12px 18px; display:inline-block; border:0; }
+    .empty { text-align:center; color:#bbb; padding:45px 10px; background:#202020; border-radius:10px; }
+    @media(max-width:560px) {
+        .cart-item { grid-template-columns:75px 1fr; }
+        .cart-item img { width:75px; height:75px; }
+        .cart-item .remove { grid-column:2; justify-self:start; }
+    }
+</style>
+</head>
+<body>
+<header>
+    <h1>MOTI'S MILAN NAMKEEN</h1>
+    <p>YOUR SHOPPING CART</p>
+</header>
+<main>
+    <h2>YOUR CART</h2>
+    <div id="cartItems"></div>
+    <div id="cartSummary" class="summary" hidden>
+        <strong id="totalItems">0 items</strong>
+        <p class="muted">Prices will be added after the owner provides the price list.</p>
+    </div>
+    <div class="actions">
+        <a class="primary" href="namkeen.html">← CONTINUE SHOPPING</a>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button id="clearCart" type="button">CLEAR CART</button>
+            <a class="primary" href="checkout.html">PROCEED TO CHECKOUT →</a>
+        </div>
+    </div>
+</main>
+<script>
+const cartItems = document.getElementById("cartItems");
+const cartSummary = document.getElementById("cartSummary");
+
+function getCart() {
+    try { return JSON.parse(localStorage.getItem("motisCart")) || []; }
+    catch (error) { return []; }
+}
+function saveCart(cart) {
+    localStorage.setItem("motisCart", JSON.stringify(cart));
+}
+function renderCart() {
+    const cart = getCart();
+    cartItems.innerHTML = "";
+
+    if (!cart.length) {
+        cartItems.innerHTML = '<div class="empty">Your cart is empty.<br><br>Add some delicious namkeen to get started.</div>';
+        cartSummary.hidden = true;
+        return;
+    }
+
+    cart.forEach((item, index) => {
+        const row = document.createElement("div");
+        row.className = "cart-item";
+
+        const img = document.createElement("img");
+        img.src = item.image;
+        img.alt = item.name;
+
+        const details = document.createElement("div");
+        const name = document.createElement("h3");
+        name.textContent = item.name;
+        const size = document.createElement("div");
+        size.className = "muted";
+        size.textContent = "Pack size: " + (item.size === "1kg" ? "1 KG" : "500 GM");
+        const qty = document.createElement("div");
+        qty.className = "qty-controls";
+
+        const minus = document.createElement("button");
+        minus.textContent = "−";
+        minus.type = "button";
+        const count = document.createElement("strong");
+        count.textContent = item.quantity;
+        const plus = document.createElement("button");
+        plus.textContent = "+";
+        plus.type = "button";
+
+        minus.addEventListener("click", () => {
+            const updated = getCart();
+            updated[index].quantity = Math.max(1, updated[index].quantity - 1);
+            saveCart(updated);
+            renderCart();
+        });
+        plus.addEventListener("click", () => {
+            const updated = getCart();
+            updated[index].quantity = Math.min(99, updated[index].quantity + 1);
+            saveCart(updated);
+            renderCart();
+        });
+
+        qty.append(minus, count, plus);
+        details.append(name, size, qty);
+
+        const remove = document.createElement("button");
+        remove.className = "remove";
+        remove.type = "button";
+        remove.textContent = "REMOVE";
+        remove.addEventListener("click", () => {
+            const updated = getCart();
+            updated.splice(index, 1);
+            saveCart(updated);
+            renderCart();
+        });
+
+        row.append(img, details, remove);
+        cartItems.appendChild(row);
+    });
+
+    const total = cart.reduce((sum, item) => sum + item.quantity, 0);
+    document.getElementById("totalItems").textContent = total + (total === 1 ? " item" : " items");
+    cartSummary.hidden = false;
+}
+
+document.getElementById("clearCart").addEventListener("click", () => {
+    saveCart([]);
+    renderCart();
+});
+renderCart();
+</script>
+</body>
+</html>

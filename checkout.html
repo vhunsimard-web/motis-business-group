@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MOTI'S | Checkout</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#111;color:#fff;font-family:Arial,sans-serif}
+header{text-align:center;padding:24px 15px;border-bottom:1px solid #55401a}
+header h1{color:#f5b51b;margin:0 0 6px}
+header p{color:#bbb;margin:0}
+main{width:min(760px,92%);margin:32px auto}
+h2{color:#f5b51b;text-align:center}
+.panel{background:#202020;border:1px solid #55401a;border-radius:12px;padding:20px;margin:18px 0}
+label{display:block;color:#f5b51b;margin:14px 0 7px;font-size:14px}
+input,textarea{width:100%;padding:12px;border:1px solid #66501e;border-radius:7px;background:#151515;color:#fff;font:inherit}
+textarea{min-height:95px;resize:vertical}
+button,.linkbtn{display:inline-block;padding:12px 18px;border:0;border-radius:7px;background:#f5b51b;color:#111;font-weight:bold;text-decoration:none;cursor:pointer}
+.muted{color:#bbb;font-size:13px;line-height:1.5}
+.notice{padding:12px;border-radius:8px;background:#292313;color:#f5d77e;font-size:13px;line-height:1.5}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.row>*{flex:1;text-align:center}
+#formMessage{margin-top:14px;color:#f5b51b;line-height:1.5}
+.itemline{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #444}
+@media(max-width:520px){.panel{padding:15px}}
+</style>
+</head>
+<body>
+<header>
+    <h1>MOTI'S MILAN NAMKEEN</h1>
+    <p>DELIVERY DETAILS</p>
+</header>
+<main>
+    <h2>CHECKOUT</h2>
+    <div class="panel">
+        <h3>Your Order</h3>
+        <div id="orderSummary" class="muted">Loading cart...</div>
+    </div>
+
+    <form id="checkoutForm" class="panel">
+        <h3>Customer Details</h3>
+
+        <label for="customerName">Full Name *</label>
+        <input id="customerName" name="customerName" autocomplete="name" required maxlength="80">
+
+        <label for="mobile">Mobile Number *</label>
+        <input id="mobile" name="mobile" type="tel" inputmode="numeric" autocomplete="tel"
+               pattern="[6-9][0-9]{9}" maxlength="10" placeholder="10-digit mobile number" required>
+
+        <label for="address">Full Delivery Address *</label>
+        <textarea id="address" name="address" autocomplete="street-address"
+                  placeholder="House / flat, street, area" required maxlength="400"></textarea>
+
+        <label for="landmark">Nearby Landmark</label>
+        <input id="landmark" name="landmark" placeholder="Nearby landmark" maxlength="120">
+
+        <label for="pincode">PIN Code *</label>
+        <input id="pincode" name="pincode" inputmode="numeric" pattern="[0-9]{6}"
+               maxlength="6" placeholder="6-digit PIN code" required>
+
+        <div class="notice" style="margin-top:16px">
+            Home delivery is intended for addresses within 10 km of Milan Confectionery,
+            7/190, Gandhi Camp, Kagwade Mala, Ichalkaranji, Maharashtra 416115.
+            The exact distance and delivery availability will be confirmed by the shop.
+            This form does not yet perform automatic map-distance verification or send an order.
+        </div>
+
+        <div class="row">
+            <a class="linkbtn" href="cart.html">BACK TO CART</a>
+            <button type="submit">REVIEW ORDER</button>
+        </div>
+        <div id="formMessage" role="status" aria-live="polite"></div>
+    </form>
+</main>
+<script>
+function readCart(){
+    try{return JSON.parse(localStorage.getItem("motisCart"))||[]}
+    catch(error){return []}
+}
+const cart = readCart();
+const summary = document.getElementById("orderSummary");
+if(!cart.length){
+    summary.textContent = "Your cart is empty. Please add products before checkout.";
+    document.querySelector("#checkoutForm button[type='submit']").disabled = true;
+    document.querySelector("#checkoutForm button[type='submit']").style.opacity = ".5";
+}else{
+    summary.innerHTML = "";
+    cart.forEach(item=>{
+        const line=document.createElement("div");
+        line.className="itemline";
+        const name=document.createElement("span");
+        name.textContent=item.name+" · "+(item.size==="1kg"?"1 KG":"500 GM");
+        const qty=document.createElement("strong");
+        qty.textContent="× "+item.quantity;
+        line.append(name,qty);
+        summary.appendChild(line);
+    });
+    const total=cart.reduce((sum,item)=>sum+item.quantity,0);
+    const count=document.createElement("p");
+    count.textContent="Total packs: "+total;
+    summary.appendChild(count);
+}
+document.getElementById("checkoutForm").addEventListener("submit",event=>{
+    event.preventDefault();
+    if(!cart.length)return;
+    const data={
+        customerName:document.getElementById("customerName").value.trim(),
+        mobile:document.getElementById("mobile").value.trim(),
+        address:document.getElementById("address").value.trim(),
+        landmark:document.getElementById("landmark").value.trim(),
+        pincode:document.getElementById("pincode").value.trim()
+    };
+    if(!/^[6-9][0-9]{9}$/.test(data.mobile)){
+        document.getElementById("formMessage").textContent="Please enter a valid 10-digit Indian mobile number.";
+        return;
+    }
+    if(!/^[0-9]{6}$/.test(data.pincode)){
+        document.getElementById("formMessage").textContent="Please enter a valid 6-digit PIN code.";
+        return;
+    }
+    // Demo-only: keep the entered details in this browser for the next integration step.
+    sessionStorage.setItem("motisCheckoutDraft",JSON.stringify({customer:data,items:cart}));
+    document.getElementById("formMessage").textContent=
+        "Details checked in this browser. Order has NOT been sent yet. Next, we will connect this form to Supabase so the owner receives it.";
+});
+</script>
+</body>
+</html>
